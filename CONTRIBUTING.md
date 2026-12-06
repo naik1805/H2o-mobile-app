@@ -23,11 +23,10 @@ Never commit directly to `main`. Use clear branch names so it is obvious who is 
 
 | Branch | Purpose |
 | :--- | :--- |
-| `main` | Stable, working code only (protected/reviewed via Pull Requests) |
+| `main` | Stable, working code only (reviewed via Pull Requests) |
 | `dev` | Shared integration branch where features are tested together |
-| `feat/db-*` | Database schema, migrations, seed scripts, and backend APIs (e.g. `feat/db-setup`, `feat/db-orders`) |
-| `feat/ui-*` | Client or Supplier app UI/UX screens and components (e.g. `feat/ui-address-picker`, `feat/ui-tracking`) |
-| `fix/*` | Bug fixes (e.g. `fix/order-status-sync`) |
+| `feat/<name>` | Any new feature or setup across backend, DB, client-app, or supplier-app (e.g. `feat/address-picker`, `feat/matching-engine`) |
+| `fix/<name>` | Bug fixes (e.g. `fix/order-status-sync`) |
 
 ### Daily Workflow
 1. **Before starting work**, pull the latest changes:
@@ -35,17 +34,17 @@ Never commit directly to `main`. Use clear branch names so it is obvious who is 
    git checkout dev
    git pull origin dev
    ```
-2. **Create or switch to your feature branch**:
+2. **Create a branch for whatever task you are picking up**:
    ```bash
-   git checkout -b feat/ui-new-screen   # or feat/db-schema-update
+   git checkout -b feat/your-task-name
    ```
 3. **Commit & push your work**:
    ```bash
    git add .
-   git commit -m "feat(ui): add address picker screen"
-   git push -u origin feat/ui-new-screen
+   git commit -m "feat: short description of change"
+   git push -u origin feat/your-task-name
    ```
-4. **Open a Pull Request** into `dev` on GitHub so the other person can see what changed and pull it.
+4. **Open a Pull Request** into `dev` on GitHub so your teammate can review what changed and pull it.
 
 ---
 
@@ -56,7 +55,7 @@ Both developers point `backend/.env` to the **same shared PostgreSQL dev databas
 - **Never commit `backend/.env`** — it is ignored by `.gitignore`.
 - Use `backend/.env.example` as the template for required environment variables.
 
-### When Database Schema Changes (Database Lead)
+### When Someone Changes the Database Schema
 1. Edit `backend/prisma/schema.prisma`.
 2. Create and apply a migration:
    ```bash
