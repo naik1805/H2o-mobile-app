@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Confidential / Secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build & Cache
+dist/
+**/dist/
+.expo/
+**/.expo/
+build/
+**/build/
+*.log
+.DS_Store
+

@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "H2O",
+    "slug": "h2o-client",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": { "supportsTablet": false },
+    "android": {},
+    "extra": {}
+  }
+}

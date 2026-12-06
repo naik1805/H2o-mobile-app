@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "H2O Driver",
+    "slug": "h2o-supplier",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": { "NSLocationWhenInUseUsageDescription": "H2O Driver needs your location to match you with nearby delivery requests and share live tracking with clients." }
+    },
+    "android": {
+      "permissions": ["ACCESS_FINE_LOCATION"]
+    },
+    "extra": {}
+  }
+}

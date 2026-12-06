@@ -1,0 +1,93 @@
+// H2O data model — matches Section 7 of H2O_INTENT.md
+// Requires the PostGIS extension for geospatial queries used by the matching engine.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  REQUESTED
+  MATCHED
+  EN_ROUTE
+  ARRIVED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+}
+
+model Client {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String   @unique
+  createdAt DateTime @default(now())
+
+  addresses Address[]
+  orders    Order[]
+}
+
+model Address {
+  id        String  @id @default(cuid())
+  clientId  String
+  label     String // e.g. "Home", "Office"
+  line1     String
+  latitude  Float
+  longitude Float
+  isDefault Boolean @default(false)
+
+  client Client  @relation(fields: [clientId], references: [id])
+  orders Order[]
+}
+
+model Supplier {
+  id                  String   @id @default(cuid())
+  name                String
+  phone               String   @unique
+  truckPlateNumber    String
+  truckCapacityLiters Int
+  verified            Boolean  @default(false)
+  isAvailable         Boolean  @default(false)
+  currentLatitude     Float?
+  currentLongitude    Float?
+  createdAt           DateTime @default(now())
+
+  orders Order[]
+}
+
+model Order {
+  id             String        @id @default(cuid())
+  clientId       String
+  addressId      String
+  supplierId     String?
+  tankSizeLiters Int
+  status         OrderStatus   @default(REQUESTED)
+  scheduledFor   DateTime?     // null = "now" request
+  priceFlatRate  Float
+  paymentMethod  PaymentMethod @default(CASH_ON_DELIVERY)
+  requestedAt    DateTime      @default(now())
+  matchedAt      DateTime?
+  deliveredAt    DateTime?
+  etaMinutes     Int?
+
+  client   Client    @relation(fields: [clientId], references: [id])
+  address  Address   @relation(fields: [addressId], references: [id])
+  supplier Supplier? @relation(fields: [supplierId], references: [id])
+
+  statusLogs OrderStatusLog[]
+}
+
+model OrderStatusLog {
+  id        String      @id @default(cuid())
+  orderId   String
+  status    OrderStatus
+  timestamp DateTime    @default(now())
+
+  order Order @relation(fields: [orderId], references: [id])
+}
