@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "dev": "node dev.js",
     "install:all": "npm --prefix backend install && npm --prefix client-app install && npm --prefix supplier-app install",
     "dev:backend": "npm --prefix backend run dev",
-    "dev:client": "cmd /c \"set EXPO_OFFLINE=1 && npm --prefix client-app run start -- --host lan --port 8081\"",
-    "dev:supplier": "cmd /c \"set EXPO_OFFLINE=1 && npm --prefix supplier-app run start -- --host lan --port 8082\"",
+    "dev:client": "cmd /c \"set EXPO_OFFLINE=1&& npm --prefix client-app run start -- --web --port 8081\"",
+    "dev:supplier": "cmd /c \"set EXPO_OFFLINE=1&& npm --prefix supplier-app run start -- --web --port 8082\"",
     "db:generate": "npm --prefix backend run prisma:generate",
     "db:migrate": "npm --prefix backend run prisma:migrate",
     "db:seed": "npm --prefix backend run prisma -- db seed",

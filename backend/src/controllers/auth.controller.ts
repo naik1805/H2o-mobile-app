@@ -32,30 +32,43 @@ export async function verifyOtp(req: Request, res: Response) {
   if (!parsed.success) return res.status(400).json({ error: parsed.error.flatten() });
   const { phone, role, name } = parsed.data;
 
-  let userId: string;
+  try {
+    let userId: string;
 
-  if (role === "client") {
-    const client = await prisma.client.upsert({
-      where: { phone },
-      update: {},
-      create: { phone, name: name ?? "New Client" },
+    if (role === "client") {
+      const client = await prisma.client.upsert({
+        where: { phone },
+        update: {},
+        create: { phone, name: name ?? "New Client" },
+      });
+      userId = client.id;
+    } else {
+      const supplier = await prisma.supplier.upsert({
+        where: { phone },
+        update: {},
+        create: {
+          phone,
+          name: name ?? "New Supplier",
+          truckPlateNumber: "PENDING",
+          truckCapacityLiters: 0,
+          verified: false,
+        },
+      });
+      userId = supplier.id;
+    }
+
+    const token = jwt.sign({ id: userId, role }, env.jwtSecret, { expiresIn: "30d" });
+    return res.json({ token });
+  } catch (err) {
+    if (process.env.NODE_ENV !== "production") {
+      console.warn("DB unreachable — issuing dev preview token so UI can be explored:", (err as Error).message);
+      const devUserId = role === "client" ? `dev-client-${phone}` : `dev-supplier-${phone}`;
+      const token = jwt.sign({ id: devUserId, role }, env.jwtSecret, { expiresIn: "30d" });
+      return res.json({ token });
+    }
+    console.error("verifyOtp error:", err);
+    return res.status(503).json({
+      error: "Database is not connected yet. Set DATABASE_URL in backend/.env and run migrations.",
     });
-    userId = client.id;
-  } else {
-    const supplier = await prisma.supplier.upsert({
-      where: { phone },
-      update: {},
-      create: {
-        phone,
-        name: name ?? "New Supplier",
-        truckPlateNumber: "PENDING",
-        truckCapacityLiters: 0,
-        verified: false,
-      },
-    });
-    userId = supplier.id;
   }
-
-  const token = jwt.sign({ id: userId, role }, env.jwtSecret, { expiresIn: "30d" });
-  return res.json({ token });
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { View, Text, StyleSheet } from "react-native";
-import MapView, { Marker } from "react-native-maps";
+import LiveMap from "../components/LiveMap";
 import { io, Socket } from "socket.io-client";
 import Constants from "expo-constants";
 import { colors } from "../theme/colors";
@@ -61,17 +61,7 @@ export default function TrackingScreen({ route }: any) {
       </View>
 
       {supplierLocation ? (
-        <MapView
-          style={styles.map}
-          region={{
-            latitude: supplierLocation.latitude,
-            longitude: supplierLocation.longitude,
-            latitudeDelta: 0.02,
-            longitudeDelta: 0.02,
-          }}
-        >
-          <Marker coordinate={supplierLocation} title="Your truck" />
-        </MapView>
+        <LiveMap location={supplierLocation} />
       ) : (
         <View style={styles.mapPlaceholder}>
           <Text style={styles.placeholderText}>Waiting for truck location...</Text>
